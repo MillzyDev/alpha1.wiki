@@ -2,7 +2,7 @@ Welcome to the alpha1 wiki!
 
 Here you will find information regarding creating your own mods using alpha1!
 
-* [Prerequisites](/prerequisites)
+* [Prerequisites](../prerequisites)
 * [Quick Start Guide]()
 * [Available Callbacks]()
 * [Creating Hooks]()
