@@ -80,3 +80,41 @@ MOD_API void quit() {
 `quit` is called when `Internal_ApplicationQuit` is invoked, when the game begins to quit. This is only called once during the game's runtime. It is recommended that any necessary clean up actions, e.g. saving files, flushing streams...etc. be done here.
 
 ## Logger
+alpha1 provides a logging system for writing information useful for iteration and debugging. Logged messages are written to `.log` files in `/alpha1/logs` and the log console created by alpha1.
+
+A logger instance for your mod should be created as follows:
+```cpp
+#include "modloader.hpp"
+#include "logger.hpp"
+
+static alpha1::mod_info my_mod("My Mod", "0.1.0", "Me");
+static alpha1::logger logger(my_mod);
+```
+
+There are 3 log functions available.
+### info
+```cpp
+logger.info("This is an info message");
+```
+Info is used for logging general information that is useful for debugging and iteration.
+
+### warning
+```cpp
+logger.warning("This is a warning message");
+```
+Warning is used for logging information relevant to anything that might disrupt or impact your mod's functionality.
+
+### error
+```cpp
+logger.error("This is an error message");
+```
+Error is used for logging information relevant to issues that prevent your mod from functioning.
+
+### Formatting Messages
+All logging functions support string formatting.
+```cpp
+logger.info("Cool number: {}", 3); // Cool number: 3
+logger.info("Cool numbers: {1}, {0}", 3, 5); // Cool numbers: 5, 3 - the number in { } specified the argument
+logger.info("Cool number hex: 0x{0:x}", 35); // Cool number hex: 0x23 - Specifiers after ":" allow for additional formatting
+logger.info("Fixed decimal formatted number: {0:.3f}", 3.1415927); // Fixed decimal formatted number: 3.142
+``` 
