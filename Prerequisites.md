@@ -15,7 +15,7 @@ If a build of alpha1 does not exist for your targeted Unity version, it is highl
 5. Run `xmake build`
 
 # Installing your alpha1 build
-1. After running make build. You can find the compilation results in `build/mingw/`.
+1. After running `make build`, You can find the compilation results in `build/mingw/`.
 2. Copy `winhttp.dll` to your game's installation folder.
 3. In the game's installation folder, create a folder called `alpha1`
 4. Copy `alpha1.dll` from the build output to this folder.
