@@ -118,3 +118,41 @@ logger.info("Cool numbers: {1}, {0}", 3, 5); // Cool numbers: 5, 3 - the number 
 logger.info("Cool number hex: 0x{0:x}", 35); // Cool number hex: 0x23 - Specifiers after ":" allow for additional formatting
 logger.info("Fixed decimal formatted number: {0:.3f}", 3.1415927); // Fixed decimal formatted number: 3.142
 ``` 
+
+## Hooking Functions
+alpha1 provides functions for hooking functions, they are available in the `hooking.hpp` header.
+```cpp
+#inclide "logger.hpp"
+#include "hooking.hpp"
+
+#define MOD_API extern "C" __declspec(dllexport)
+
+static alpha1::logger logger(...);
+static void (*my_target)();
+
+void my_detour() {
+    logger.info("Before original code runs")
+    my_target();
+    logger.info("After original code runs");
+}
+
+MOD_API void load() {
+    ...
+
+    my_target = ...; // get the address of your target
+    alpha1::hook(reinterpret_cast<void **>(&my_target), reinterpret_cast<void *>(my_detour));
+}
+```
+Hooking IL2CPP functions requires some extra steps. We first need to get the address of the target function. This can be done using the `il2cpp_utils` class.
+```cpp
+#include "il2cpp_utils.hpp"
+...
+// find the class, MyBehaviour is not in a namespace, so the namespace paramater should be an empty string.
+Il2CppClass *my_behaviour = alpha1::il2cpp_utils::find_class("", "MyBehaviour");
+// Method Start() with 0 arguments. `this` and `runtime_method` do not count.
+const MethodInfo *start_info = alpha1::il2cpp_utils::find_method(my_behaviour, "Start", 0);
+
+auto start_address = start_info->methodPointer;
+...
+// hook as shown
+```
